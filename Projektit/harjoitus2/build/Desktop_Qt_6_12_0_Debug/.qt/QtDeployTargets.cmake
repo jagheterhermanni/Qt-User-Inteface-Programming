@@ -1,0 +1,3 @@
+set(__QT_DEPLOY_TARGETS "harjoitus2")
+set(__QT_DEPLOY_TARGET_harjoitus2_FILE /home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus2/build/Desktop_Qt_6_12_0_Debug/harjoitus2)
+set(__QT_DEPLOY_TARGET_harjoitus2_TYPE EXECUTABLE)
