@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+class QToolButton;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,10 +20,15 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    void wrapSelection(const QString &left, const QString &right, const QString &placeholder);
+    void prefixLines(const QString &prefix);
+
+    QToolButton *clockButton = nullptr; // digital clock in the toolbar
+    void updateClock(); // updates the clock
+    void showAnalogClock(); // shows the analog clock
 
 private slots:
     void showInfo();
-
     void onActionSaveTriggered();
     void onOpenFileTriggered();
     void onNewFileTriggered();

@@ -1,5 +1,5 @@
 QT += widgets
-
+QT += widgets openglwidgets
 CONFIG += c++17
 
 # You can make your code fail to compile if it uses deprecated APIs.
@@ -11,6 +11,7 @@ SOURCES += \
     mainwindow.cpp
 
 HEADERS += \
+    clock-widget.h \
     mainwindow.h
 
 FORMS += \

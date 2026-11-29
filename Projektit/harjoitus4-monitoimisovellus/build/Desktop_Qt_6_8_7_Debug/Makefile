@@ -14,10 +14,10 @@ EQ            = =
 
 CC            = gcc
 CXX           = g++
-DEFINES       = -DQT_QML_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
+DEFINES       = -DQT_QML_DEBUG -DQT_OPENGLWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_OPENGL_LIB -DQT_GUI_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -g -Wall -Wextra -fPIC -D_REENTRANT $(DEFINES)
 CXXFLAGS      = -pipe -g -std=gnu++1z -Wall -Wextra -fPIC -D_REENTRANT $(DEFINES)
-INCPATH       = -I../../../harjoitus4-monitoimisovellus -I. -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore -I. -I. -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++
+INCPATH       = -I../../../harjoitus4-monitoimisovellus -I. -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGL -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore -I. -I. -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++
 QMAKE         = /home/jagheterhermanni/Qt/6.8.7/gcc_64/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -40,7 +40,7 @@ DISTNAME      = harjoitus4-monitoimisovellus1.0.0
 DISTDIR = /home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus4-monitoimisovellus/build/Desktop_Qt_6_8_7_Debug/.tmp/harjoitus4-monitoimisovellus1.0.0
 LINK          = g++
 LFLAGS        = -Wl,-rpath,/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib -Wl,-rpath-link,/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib
-LIBS          = $(SUBLIBS) /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Widgets.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Gui.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Core.so -lpthread -lGL   
+LIBS          = $(SUBLIBS) /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGLWidgets.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Widgets.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGL.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Gui.so /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Core.so -lpthread -lGL   
 AR            = ar cqs
 RANLIB        = 
 SED           = sed
@@ -238,6 +238,7 @@ DIST          = /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/spec_pre
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/qt_config.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++/qmake.conf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/spec_post.prf \
+		../../.qmake.stash \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/exclusive_builds.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/toolchain.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/default_pre.prf \
@@ -259,7 +260,8 @@ DIST          = /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/spec_pre
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/exceptions.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/yacc.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/lex.prf \
-		../../../../harjoitus4-monitoimisovellus.pro ../../mainwindow.h ../../main.cpp \
+		../../../../harjoitus4-monitoimisovellus.pro ../../clock-widget.h \
+		../../mainwindow.h ../../main.cpp \
 		../../mainwindow.cpp
 QMAKE_TARGET  = harjoitus4-monitoimisovellus
 DESTDIR       = 
@@ -453,6 +455,7 @@ Makefile: ../../harjoitus4-monitoimisovellus.pro /home/jagheterhermanni/Qt/6.8.7
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/qt_config.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++/qmake.conf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/exclusive_builds.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/toolchain.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/default_pre.prf \
@@ -475,7 +478,9 @@ Makefile: ../../harjoitus4-monitoimisovellus.pro /home/jagheterhermanni/Qt/6.8.7
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/yacc.prf \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/lex.prf \
 		../../harjoitus4-monitoimisovellus.pro \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGLWidgets.prl \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Widgets.prl \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGL.prl \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Gui.prl \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Core.prl
 	$(QMAKE) -o Makefile ../../harjoitus4-monitoimisovellus.pro -spec linux-g++ CONFIG+=debug CONFIG+=qml_debug
@@ -660,6 +665,7 @@ Makefile: ../../harjoitus4-monitoimisovellus.pro /home/jagheterhermanni/Qt/6.8.7
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/qt_config.prf:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++/qmake.conf:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/exclusive_builds.prf:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/toolchain.prf:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/default_pre.prf:
@@ -682,7 +688,9 @@ Makefile: ../../harjoitus4-monitoimisovellus.pro /home/jagheterhermanni/Qt/6.8.7
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/yacc.prf:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/lex.prf:
 ../../harjoitus4-monitoimisovellus.pro:
+/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGLWidgets.prl:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Widgets.prl:
+/home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6OpenGL.prl:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Gui.prl:
 /home/jagheterhermanni/Qt/6.8.7/gcc_64/lib/libQt6Core.prl:
 qmake: FORCE
@@ -700,7 +708,7 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../mainwindow.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../clock-widget.h ../../mainwindow.h $(DISTDIR)/
 	$(COPY_FILE) --parents ../../main.cpp ../../mainwindow.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../mainwindow.ui $(DISTDIR)/
 
@@ -931,7 +939,7 @@ moc_mainwindow.cpp: ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtabwidget.h \
 		moc_predefs.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/libexec/moc
-	/home/jagheterhermanni/Qt/6.8.7/gcc_64/libexec/moc $(DEFINES) --include /home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus4-monitoimisovellus/build/Desktop_Qt_6_8_7_Debug/moc_predefs.h -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++ -I/home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus4-monitoimisovellus -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../mainwindow.h -o moc_mainwindow.cpp
+	/home/jagheterhermanni/Qt/6.8.7/gcc_64/libexec/moc $(DEFINES) --include /home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus4-monitoimisovellus/build/Desktop_Qt_6_8_7_Debug/moc_predefs.h -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/mkspecs/linux-g++ -I/home/jagheterhermanni/Koulumateriaali/QT-ohjelmointi/Projektit/harjoitus4-monitoimisovellus -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGL -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui -I/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../mainwindow.h -o moc_mainwindow.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1342,7 +1350,72 @@ mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qlocale.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qguiapplication_platform.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtabwidget.h \
-		ui_mainwindow.h
+		ui_mainwindow.h \
+		../../clock-widget.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/QOpenGLWidget \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qopenglwidget.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qtopenglwidgetsglobal.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qtopenglwidgetsexports.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QWidget \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QSurfaceFormat \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qsurfaceformat.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qopengl.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qopenglext.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QPainter \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpainter.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextoption.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpen.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QTime \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qdatetime.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qcalendar.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QTimer \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qtimer.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qbasictimer.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QMessageBox \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qdialog.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QAction \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QSplitter \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qsplitter.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qframe.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QFileDialog \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qfiledialog.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qdir.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qdirlisting.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qfiledevice.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qfile.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qfileinfo.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qtimezone.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QFile \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QTextStream \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QStringConverter \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QFileInfo \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QToolBar \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtoolbar.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QTextCursor \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextcursor.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextdocument.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextformat.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QTextBlock \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextobject.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextlayout.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qglyphrun.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qrawfont.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qfontdatabase.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QTextDocument \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QToolButton \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtoolbutton.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qabstractbutton.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QDialog \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QVBoxLayout \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qlayout.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qlayoutitem.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qgridlayout.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QLabel \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qlabel.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpicture.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../../mainwindow.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 

@@ -30,6 +30,9 @@ public:
     QAction *actionCut;
     QAction *actionCopy;
     QAction *actionPaste;
+    QAction *actionUndo;
+    QAction *actionRedo;
+    QAction *actionSelect_All;
     QWidget *centralwidget;
     QTextBrowser *textEditor;
     QTextBrowser *textPreview;
@@ -68,11 +71,24 @@ public:
         actionPaste->setObjectName("actionPaste");
         QIcon icon5(QIcon::fromTheme(QIcon::ThemeIcon::EditPaste));
         actionPaste->setIcon(icon5);
+        actionUndo = new QAction(MainWindow);
+        actionUndo->setObjectName("actionUndo");
+        QIcon icon6(QIcon::fromTheme(QIcon::ThemeIcon::EditUndo));
+        actionUndo->setIcon(icon6);
+        actionRedo = new QAction(MainWindow);
+        actionRedo->setObjectName("actionRedo");
+        QIcon icon7(QIcon::fromTheme(QIcon::ThemeIcon::EditRedo));
+        actionRedo->setIcon(icon7);
+        actionSelect_All = new QAction(MainWindow);
+        actionSelect_All->setObjectName("actionSelect_All");
+        QIcon icon8(QIcon::fromTheme(QIcon::ThemeIcon::EditSelectAll));
+        actionSelect_All->setIcon(icon8);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         textEditor = new QTextBrowser(centralwidget);
         textEditor->setObjectName("textEditor");
         textEditor->setGeometry(QRect(10, 10, 256, 192));
+        textEditor->setUndoRedoEnabled(true);
         textEditor->setReadOnly(false);
         textPreview = new QTextBrowser(centralwidget);
         textPreview->setObjectName("textPreview");
@@ -98,6 +114,9 @@ public:
         editMenu->addAction(actionCut);
         editMenu->addAction(actionCopy);
         editMenu->addAction(actionPaste);
+        editMenu->addAction(actionUndo);
+        editMenu->addAction(actionRedo);
+        editMenu->addAction(actionSelect_All);
 
         retranslateUi(MainWindow);
 
@@ -113,6 +132,9 @@ public:
         actionCut->setText(QCoreApplication::translate("MainWindow", "Cut", nullptr));
         actionCopy->setText(QCoreApplication::translate("MainWindow", "Copy", nullptr));
         actionPaste->setText(QCoreApplication::translate("MainWindow", "Paste", nullptr));
+        actionUndo->setText(QCoreApplication::translate("MainWindow", "Undo", nullptr));
+        actionRedo->setText(QCoreApplication::translate("MainWindow", "Redo", nullptr));
+        actionSelect_All->setText(QCoreApplication::translate("MainWindow", "Select All", nullptr));
         fileMenu->setTitle(QCoreApplication::translate("MainWindow", "File", nullptr));
         editMenu->setTitle(QCoreApplication::translate("MainWindow", "Edit", nullptr));
     } // retranslateUi
