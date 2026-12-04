@@ -8,15 +8,23 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    planboard.cpp
+    tasked.cpp
 
 HEADERS += \
-    planboard.h
+    tasked.h
 
 FORMS += \
-    planboard.ui
+    tasked.ui
+
+DEFINES += TASKED_PROJECT_DIR=\\\"$$PWD\\\"
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+DISTFILES += \
+    styles.qss
+
+RESOURCES += \
+    resources.qrc
