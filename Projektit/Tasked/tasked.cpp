@@ -32,12 +32,12 @@
 
 namespace {
 // The leading spaces of a task line, stored in each row so nesting survives a save
-constexpr int IndentRole = Qt::UserRole + 2;
+    constexpr int IndentRole = Qt::UserRole + 2;
 // Characters that are not allowed in file names
-const QRegularExpression &badFileChars() {
-    static const QRegularExpression re("[\\\\/:*?\"<>|]");
-    return re;
-}
+    const QRegularExpression &badFileChars() {
+        static const QRegularExpression re("[\\\\/:*?\"<>|]");
+        return re;
+    }
 }
 
 Tasked::Tasked(QWidget *parent)
@@ -50,7 +50,7 @@ Tasked::Tasked(QWidget *parent)
     // Forces the Undo and Redo enabled, even if it's false in Designer
     ui->textEditor->setUndoRedoEnabled(true);
 
-    // ---- Navigation toolbar: back to lists + switch between checklist and text ----
+    // Navigation toolbar: back to lists + switch between checklist and text
     m_navToolbar = addToolBar("Navigation");
     m_navToolbar->setMovable(false);
     m_navToolbar->addAction("← Lists", this, [this]() { showHome(); });
@@ -63,18 +63,18 @@ Tasked::Tasked(QWidget *parent)
     });
     m_modeAction->setToolTip("Switch between the checklist and the raw markdown text");
 
-    // ---- Formatting toolbar (only visible in text mode) ----
+    // Formatting toolbar (only visible in text mode)
     m_fmtToolbar = addToolBar("Format");
     QToolBar *fmt = m_fmtToolbar;
     fmt->setMovable(false);
 
     // Bold style
     QAction *bold = fmt->addAction("B", this, [this]() { wrapSelection("**", "**", "bold text"); });
-    bold->setShortcut(QKeySequence::Bold);                    // Ctrl+B
+    bold->setShortcut(QKeySequence::Bold);// Ctrl+B
     bold->setToolTip("Bold (Ctrl+B)");
     // Italic style
     QAction *italic = fmt->addAction("I", this, [this]() { wrapSelection("*", "*", "italic text"); });
-    italic->setShortcut(QKeySequence::Italic);                // Ctrl+I
+    italic->setShortcut(QKeySequence::Italic); // Ctrl+I
     italic->setToolTip("Italic (Ctrl+I)");
     fmt->addSeparator();
     // List and checklist item
@@ -87,6 +87,22 @@ Tasked::Tasked(QWidget *parent)
     connect(ui->newFile, &QAction::triggered, this, &Tasked::onNewList);
     connect(ui->openFile, &QAction::triggered, this, &Tasked::showHome);
 
+    // Connects the 'edit' actions to QTextEdit slots
+    connect(ui->actionCut, &QAction::triggered, ui->textEditor, &QTextEdit::cut);
+    connect(ui->actionCopy, &QAction::triggered, ui->textEditor, &QTextEdit::copy);
+    connect(ui->actionPaste, &QAction::triggered, ui->textEditor, &QTextEdit::paste);
+    connect(ui->actionSelect_All, &QAction::triggered, ui->textEditor, &QTextEdit::selectAll);
+    connect(ui->actionUndo, &QAction::triggered, ui->textEditor, &QTextEdit::undo);
+    connect(ui->actionRedo, &QAction::triggered, ui->textEditor, &QTextEdit::redo);
+
+    // Shortcuts: it should pick the right keys on every platform
+    ui->actionCut->setShortcut(QKeySequence::Cut); // ctrl+x
+    ui->actionCopy->setShortcut(QKeySequence::Copy); // ctrl+c
+    ui->actionPaste->setShortcut(QKeySequence::Paste); // ctrl+v
+    ui->actionUndo->setShortcut(QKeySequence::Undo); // ctrl+z
+    ui->actionRedo->setShortcut(QKeySequence::Redo); // ctrl+y / ctrl+shift+z
+    ui->actionSelect_All->setShortcut(QKeySequence::SelectAll); // ctrl+a
+
     // Creates the Info button to the QMenuBar, next to File and Edit menu buttons
     QAction *menuInfo = new QAction("Info", this);
     menuBar()->addAction(menuInfo);
@@ -97,9 +113,9 @@ Tasked::Tasked(QWidget *parent)
     auto *splitter = new QSplitter(Qt::Horizontal);
     splitter->addWidget(ui->textEditor);
     splitter->addWidget(ui->textPreview);
-    splitter->setSizes({500, 300});
+    splitter->setSizes({300, 300});
 
-    // ---- Home view: shows all lists + "New list" button ----
+    // Home view: shows all lists + "New list" button
     auto *homePage = new QWidget;
     auto *homeLayout = new QVBoxLayout(homePage);
 
@@ -112,6 +128,7 @@ Tasked::Tasked(QWidget *parent)
     m_listWidget->setFont(homeFont);
     homeLayout->addWidget(m_listWidget);
 
+    // Button for adding new empty list
     auto *newButton = new QPushButton("+ New list");
     homeLayout->addWidget(newButton);
     connect(newButton, &QPushButton::clicked, this, &Tasked::onNewList);
@@ -159,7 +176,7 @@ Tasked::Tasked(QWidget *parent)
         }
     });
 
-    // ---- Checklist view: "To Do" list on top, "Ready" list below, add bar at the bottom ----
+    //Checklist view: "To Do" list on top, "Ready" list below, scrollbar at the bottom
     auto *checkPage = new QWidget;
     auto *checkLayout = new QVBoxLayout(checkPage);
 
@@ -187,16 +204,16 @@ Tasked::Tasked(QWidget *parent)
     connect(addButton, &QPushButton::clicked, this, &Tasked::addFromInput);
     updateSectionLabels();
 
-    // ---- Stacked widget: 0 = home, 1 = checklist, 2 = text editor ----
+    // Stacked widget: 0 = home, 1 = checklist, 2 = text editor
     m_stack = new QStackedWidget(this);
-    m_stack->addWidget(homePage);   // index 0
-    m_stack->addWidget(checkPage);  // index 1
-    m_stack->addWidget(splitter);   // index 2
+    m_stack->addWidget(homePage); // index 0
+    m_stack->addWidget(checkPage);// index 1
+    m_stack->addWidget(splitter); // index 2
     setCentralWidget(m_stack);
 
     // Sets the whole window size, it can be modified by user
-    resize(700, 550);
-    setMinimumSize(400, 350);
+    resize(350, 450);
+    setMinimumSize(200, 300);
 
     // Live preview + autosave. Every time the editor text changes,
     // the preview renders it as Markdown and (in text mode) the file is saved.
@@ -209,6 +226,7 @@ Tasked::Tasked(QWidget *parent)
     // Start at the home view
     m_navToolbar->setVisible(false);
     m_fmtToolbar->setVisible(false);
+    ui->editMenu->menuAction()->setVisible(false);
     refreshLists();
     m_stack->setCurrentIndex(0);
 }
@@ -216,22 +234,26 @@ Tasked::Tasked(QWidget *parent)
 // showInfo() opens QMessageBox, which shows information about the program
 void Tasked::showInfo() {
     QMessageBox box(this);
-    box.setWindowTitle("Tasks (.md)");
+    box.setWindowTitle("Tasked | Final Project");
     box.setIcon(QMessageBox::Information);
-    box.setTextFormat(Qt::RichText);   // tells Qt to read the text as HTML
+    box.setTextFormat(Qt::RichText);// tells Qt to read the text as HTML
     box.setText(
-        "<p><b>Versio:</b> 2.1</p>"
-        "<p><b>Ominaisuudet:</b></p>"
+        "<p><b>Version:</b> 1.5</p>"
+        "<p><b>Features:</b></p>"
         "<ul>"
-        "<li>Listat tallennetaan Markdown-tiedostoina projektin <code>lists</code>-kansioon.</li>"
-        "<li>Lisää tehtäviä alareunan kentästä. Rastitettu tehtävä siirtyy "
-        "\"Ready\"-listaan, ja rastin poisto palauttaa sen \"To Do\"-listaan.</li>"
-        "<li>Muokkaa tuplaklikkauksella, poista Delete-näppäimellä ja järjestä raahaamalla.</li>"
-        "<li>\"Edit as text\" avaa Markdown-editorin ja esikatselun.</li>"
-        "<li>Muutokset tallentuvat automaattisesti.</li>"
+        "<li>The lists are saved as Markdown-files(.md) inside <code>Tasked</code>-directory's <code>lists</code>-folder.</li>"
+        "<li>The graphical interface is modern, easy-to-read and simple to navigate.</li>"
+        "<li>You can add new list either from the big blue button on the bottom of the window, or from the 'File' options.</li>"
+        "<li>You can rename and delete lists and items by right-clicking them.</li>"
+        "<li>In a list, you can add items by writing the name on the text-box and pressing 'Enter' or the blue 'Add' button."
+        " The item goes into the 'To Do'-section as a checkbox, and when the box is checked, it goes to the 'Ready'-section</li>"
+        "<li>The app has *Auto Save* function, so every change is always saved, except the ones made in the 'Text Editor',"
+        " there you still need to manually save from the 'File' menu</li>"
+        "<li>More detailed information can be found in this projects Github repository, which has all the code and documentation.</li>"
+        "<p>Made by: Ville Hautanen</p>"
         "</ul>"
         );
-    box.addButton("Palaa takaisin", QMessageBox::AcceptRole);
+    box.addButton("Go back", QMessageBox::AcceptRole);
     box.exec();
 }
 
@@ -339,6 +361,7 @@ void Tasked::openList(const QString &path) {
     m_modeAction->setText("Edit as text");
     m_navToolbar->setVisible(true);
     m_fmtToolbar->setVisible(false);
+    ui->editMenu->menuAction()->setVisible(false);
     m_stack->setCurrentIndex(1);
     m_addEdit->clear();
     m_addEdit->setFocus();
@@ -351,6 +374,7 @@ void Tasked::showHome() {
     refreshLists();
     m_navToolbar->setVisible(false);
     m_fmtToolbar->setVisible(false);
+    ui->editMenu->menuAction()->setVisible(false);
     m_stack->setCurrentIndex(0);
     setWindowTitle("Tasked - Lists");
 }
@@ -383,8 +407,7 @@ void Tasked::closeEvent(QCloseEvent *event) {
     event->accept();
 }
 
-// ======================= Checklist view =======================
-
+// Checklist view
 // Shared setup for both the "To Do" and the "Ready" list
 void Tasked::setupTaskList(QListWidget *list) {
     QFont font = list->font();
@@ -400,7 +423,7 @@ void Tasked::setupTaskList(QListWidget *list) {
     // Checking a box or editing the text
     connect(list, &QListWidget::itemChanged, this, [this](QListWidgetItem *item) {
         if (item->text().trimmed().isEmpty()) {
-            // Text was erased while editing: remove the row (after the signal has finished)
+        // Text was erased while editing: remove the row (after the signal has finished)
             QTimer::singleShot(0, this, [this, item]() {
                 if (QListWidget *lw = item->listWidget()) {
                     delete lw->takeItem(lw->row(item));
@@ -437,7 +460,7 @@ void Tasked::setupTaskList(QListWidget *list) {
             list->setCurrentItem(item);
 
         QMenu menu(this);
-        QAction *editAct = menu.addAction("Edit");
+        QAction *editAct = menu.addAction("Rename");
         QAction *deleteAct = menu.addAction("Delete");
         QAction *chosen = menu.exec(list->viewport()->mapToGlobal(pos));
 
@@ -449,13 +472,13 @@ void Tasked::setupTaskList(QListWidget *list) {
 }
 
 // Reads markdown and builds the rows:
-//   "- [ ] milk"  -> row in "To Do"
-//   "- [x] eggs"  -> row in "Ready"
-//   everything else (headings, notes) is kept in m_extraLines and written back first
+// "- [ ] milk"  -> row in "To Do"
+// "- [x] eggs"  -> row in "Ready"
+//everything else (headings, notes) is kept in m_extraLines and written back first
 void Tasked::loadChecklist(const QString &markdown) {
     static const QRegularExpression taskRe(R"(^(\s*)[-*+]\s+\[([ xX])\]\s?(.*)$)");
 
-    QSignalBlocker b1(m_todoList); // no autosave while loading
+    QSignalBlocker b1(m_todoList); //no autosave while loading
     QSignalBlocker b2(m_readyList);
     m_todoList->clear();
     m_readyList->clear();
@@ -557,7 +580,7 @@ void Tasked::moveToSection(QListWidgetItem *item) {
         if (done)
             dst->insertItem(0, item); // newest finished item on top of "Ready"
         else
-            dst->addItem(item);       // un-checked item goes back to the end of "To Do"
+            dst->addItem(item);// un-checked item goes back to the end of "To Do"
     }
     styleItem(item);
     dst->scrollToItem(item);
@@ -597,7 +620,7 @@ void Tasked::deleteSelectedItems(QListWidget *list) {
     saveCurrent();
 }
 
-// ======================= Switching modes =======================
+// Switching modes
 
 // Checklist -> raw markdown editor with preview
 void Tasked::showTextMode() {
@@ -609,6 +632,7 @@ void Tasked::showTextMode() {
 
     m_modeAction->setText("Checklist view");
     m_fmtToolbar->setVisible(true);
+    ui->editMenu->menuAction()->setVisible(true);
     m_stack->setCurrentIndex(2);
     setWindowTitle(QFileInfo(m_currentPath).completeBaseName());
     ui->textEditor->setFocus();
@@ -622,12 +646,13 @@ void Tasked::showChecklistMode() {
 
     m_modeAction->setText("Edit as text");
     m_fmtToolbar->setVisible(false);
+    ui->editMenu->menuAction()->setVisible(false);
     m_stack->setCurrentIndex(1);
     setWindowTitle(QFileInfo(m_currentPath).completeBaseName());
     m_addEdit->setFocus();
 }
 
-// ======================= Text editor helpers =======================
+// Text editor helpers
 
 // This section was helped by Claude AI
 // This bolds the highlighted text, 'word' to '**word**'

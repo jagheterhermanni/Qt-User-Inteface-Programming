@@ -93,7 +93,7 @@ public:
         textPreview = new QTextBrowser(centralwidget);
         textPreview->setObjectName("textPreview");
         textPreview->setGeometry(QRect(270, 10, 256, 192));
-        textPreview->setReadOnly(false);
+        textPreview->setReadOnly(true);
         Tasked->setCentralWidget(centralwidget);
         menubar = new QMenuBar(Tasked);
         menubar->setObjectName("menubar");
