@@ -1351,20 +1351,38 @@ mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qguiapplication_platform.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtabwidget.h \
 		ui_mainwindow.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QVariant \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QAction \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QApplication \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qapplication.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QMenu \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qmenu.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QMenuBar \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qmenubar.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QStatusBar \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qstatusbar.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QTextBrowser \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtextbrowser.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtextedit.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qabstractscrollarea.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qframe.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextdocument.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextoption.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextcursor.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextformat.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpen.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QWidget \
 		../../clock-widget.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/QOpenGLWidget \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qopenglwidget.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qtopenglwidgetsglobal.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtOpenGLWidgets/qtopenglwidgetsexports.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QWidget \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QSurfaceFormat \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qsurfaceformat.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qopengl.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qopenglext.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QPainter \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpainter.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextoption.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpen.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QTime \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qdatetime.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qcalendar.h \
@@ -1375,10 +1393,8 @@ mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qmessagebox.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qdialog.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QAction \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QSplitter \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qsplitter.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qframe.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QFileDialog \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qfiledialog.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/qdir.h \
@@ -1394,9 +1410,6 @@ mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QToolBar \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qtoolbar.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QTextCursor \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextcursor.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextdocument.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextformat.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/QTextBlock \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextobject.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qtextlayout.h \
@@ -1415,7 +1428,8 @@ mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qgridlayout.h \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/QLabel \
 		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtWidgets/qlabel.h \
-		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpicture.h
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtGui/qpicture.h \
+		/home/jagheterhermanni/Qt/6.8.7/gcc_64/include/QtCore/QDateTime
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../../mainwindow.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 

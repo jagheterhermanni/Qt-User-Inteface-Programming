@@ -22,6 +22,6 @@ When editing a list, user can toggle `Text Editor` on from `Edit as text` button
 When editing a file through the `Text Editor`, the autosave **does NOT work** and user needs to save the file manually for the changes to submit.  
 The `Text Editor` or `Edit as text` mode is also pretty useless on this, but decided from the start that I'd keep that as an option for editing, but it doesn't really give any edge over the more stylish editing which is the default. The `Text Editor` actually makes the editing more messy, frustating and not as visually pleasing, but it's there, and atleast user can check from there how it actually formats and saves the lists as markdown (.md) files.  
 
-[github-tasked]: https://github.com/jagheterhermanni/Qt-User-Inteface-Programming/tree/2616624a24b4f6d77d2f366facccbdc8b62658f9/Projektit/Tasked
+[github-tasked]: https://github.com/jagheterhermanni/Qt-User-Inteface-Programming/tree/main/Projektit/Tasked
 
-[github-tasked-doc]: https://github.com/jagheterhermanni/Qt-User-Inteface-Programming/blob/2616624a24b4f6d77d2f366facccbdc8b62658f9/Project%20(Tasked)%20Documentation%20-%20English.pdf
+[github-tasked-doc]: https://github.com/jagheterhermanni/Qt-User-Inteface-Programming/blob/main/Project%20(Tasked)%20Documentation%20-%20English.pdf
